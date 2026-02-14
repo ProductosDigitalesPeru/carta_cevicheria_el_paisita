@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cevichería El Paisita</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:#000;
+color:#fff;
+}
+
+/* HERO PORTADA */
+
+.hero{
+height:100vh;
+background:url("portada.jpg") center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero img{
+width:260px;
+animation:fadeLogo 2s ease;
+filter: drop-shadow(0 0 20px rgba(212,175,55,0.6));
+}
+
+.hero h1{
+margin-top:20px;
+letter-spacing:4px;
+color:#d4af37;
+font-size:22px;
+}
+
+.hero button{
+margin-top:35px;
+padding:15px 40px;
+border:none;
+background:#d4af37;
+color:#000;
+font-weight:700;
+border-radius:40px;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+.hero button:hover{
+transform:scale(1.05);
+}
+
+/* CONTENEDOR */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* DESTACADOS */
+
+.destacados{
+margin-bottom:50px;
+}
+
+.destacados h2{
+color:#d4af37;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111;
+border-radius:15px;
+overflow:hidden;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+font-size:16px;
+}
+
+/* MENÚ */
+
+.categoria{
+margin-bottom:20px;
+border:1px solid rgba(212,175,55,0.3);
+border-radius:12px;
+overflow:hidden;
+}
+
+.categoria h2{
+background:#111;
+padding:18px;
+color:#d4af37;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+}
+
+.menu{
+max-height:0;
+overflow:hidden;
+transition:0.5s ease;
+background:#0a0a0a;
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+padding:14px 18px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.price{
+color:#d4af37;
+font-weight:600;
+}
+
+/* FOOTER CORPORATIVO */
+
+footer{
+background:#050505;
+padding:40px 20px;
+text-align:center;
+margin-top:60px;
+border-top:1px solid rgba(212,175,55,0.3);
+}
+
+footer h3{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+footer p{
+color:#bbb;
+font-size:14px;
+margin-top:5px;
+}
+
+/* ANIMACIONES */
+
+@keyframes fadeLogo{
+from{opacity:0; transform:translateY(-30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="hero-content">
+<img src="logo.png">
+<h1>SABOR MARINO PREMIUM</h1>
+<button onclick="scrollMenu()">VER CARTA</button>
+</div>
+</section>
+
+<!-- CONTENIDO -->
+
+<div class="container" id="menu">
+
+<!-- DESTACADOS -->
+
+<section class="destacados">
+<h2>⭐ PLATOS DESTACADOS</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="ceviche.jpg">
+<h3>Ceviche Clásico</h3>
+</div>
+
+<div class="card">
+<img src="arroz.jpg">
+<h3>Arroz con Mariscos</h3>
+</div>
+
+<div class="card">
+<img src="chicharron.jpg">
+<h3>Chicharrón Mixto</h3>
+</div>
+
+</div>
+</section>
+
+<!-- MENÚ -->
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">CEVICHES <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Choritos a la Chalaca (8 Unidades) <span class="price">S/ 15.00</span></div>
+<div class="menu-item">Ceviche de Conchas Negras <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Ceviche de Pescado <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Ceviche de Chiringuito <span class="price">S/ 30.00</span></div>
+<div class="menu-item">Ceviche Mixto (Pescado y Marisco) <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Ceviche "El Paisita" (Pescado, Pulpo y Langostinos) <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Ceviche Clasico (Pesacdo y Conchas Negras) <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Ceviche de Mariscos <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Tiradito <span class="price">S/ 27.00</span></div>
+<div class="menu-item">Leche de Tigre <span class="price">S/ 16.00</span></div>
+<div class="menu-item">Leche de Pantera <span class="price">S/ 17.00</span></div>
+<div class="menu-item">Leche de Tigre "El Paisita" <span class="price">S/ 18.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">PESCADOS FRITOS ENTEROS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Cabrilla (Arroz, Yuca, Sarsa Criolla) <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Lenguado <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Cachema <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Filete de Pescado <span class="price">S/ 29.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">CHICHARRONES <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Chicharron de Pescado (Arroz, Yuca, Sarsa Criolla) <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Chicharron de Pulpo <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Chicharron Mixto (Pescado, Marisco, Arroz, Yuca, Sarsa) <span class="price">S/ 28.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">JALEAS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Jalea de Pescado (Trozos de Pescado, Yuca, Sarsa Criolla) <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Jalea Mixta (Trozos de Pescado, Marisco, Yuca, Sarsa Criolla) <span class="price">S/ 28.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">ARROCES <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Arroz con Marisco <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Arroz con Conchas Negras <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Arroz con Langostinos <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Chaufa de Marisco <span class="price">S/ 27.00</span></div>
+<div class="menu-item">Chaufa de Pescado <span class="price">S/ 27.00</span></div>
+<div class="menu-item">Chaufa de Langostinos <span class="price">S/ 29.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">SUDADOS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Sudado de Cabrilla <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Sudado de Lenguado <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Sudado de Cachema <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Sudado de Tramboyo <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Sudado Mixto <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Sudado de Conchas Negras <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Sudado de Marisco <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Chilcano <span class="price">S/ 8.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">PARIHUELA - CHUPE <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Parihuela (Filete de Pescado, Cangrejo, Marisco) <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Chupe de Langostinos <span class="price">S/ 31.00</span></div>
+<div class="menu-item">Chupe de Pescado <span class="price">S/ 27.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">PESCADOS EN SALSA <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Pescado a lo Macho (Filete) <span class="price">S/ 30.00</span></div>
+<div class="menu-item">Pescado al Ajo (filete) <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Pescado al Sillau <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Saltado de Pescado <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Picante de Marisco <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Pesacdo al Vapor (Tipo Dieta) <span class="price">S/ 30.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">TRIOS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Ceviche + Arroz C/Marisco + Chicharron (Filete) <span class="price">S/ 37.00</span></div>
+<div class="menu-item">Ceviche Mixto + Arroz C/Marisco + Chicharron Mixto <span class="price">S/ 40.00</span></div>
+<div class="menu-item">Ceviche + Chaufa + Chicharron <span class="price">S/ 37.00</span></div>
+<div class="menu-item">Ceviche Mixto + Chaufa + Chicharron Mixto <span class="price">S/ 40.00</span></div>
+<div class="menu-item">Ceviche Conchas Negras + Arroz C/Marisco + Chicharron <span class="price">S/ 40.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">DUOS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Ceviche de Pescado + Chicharron (Filete) <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Ceviche de Pescado + Arroz con Marisco <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Ceviche de Pescado + Chaufa <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Chicharron + Arroz con Marisco <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Chicharron + Chaufa <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Ceviche Mixto + Chicharron Mixto <span class="price">S/ 30.00</span></div>
+<div class="menu-item">Ceviche Mixto + Arroz con Marisco <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Ceviche Mixto + Chaufa <span class="price">S/ 29.00</span></div>
+<div class="menu-item">Ceviche de Conchas Negras + Chicharron <span class="price">S/ 30.00</span></div>
+<div class="menu-item">Ceviche de Conchas Negras + Arroz Con Marisco <span class="price">S/ 30.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">RONDA MARINA <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Ceviche + Chicharron + Arroz con Marisco + Leche de Tigre + Choritos a la Chalaca <span class="price">S/ 71.00</span></div>
+<div class="menu-item">Ceviche + Chicharron + Arroz con Marisco + Causa + Choritos a la Chalaca <span class="price">S/ 71.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">FIN DE SEMANA CRIOLLOS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Chancho a la Caja China <span class="price">S/ 28.00</span></div>
+<div class="menu-item">Arroz con Pato <span class="price">S/ 26.00</span></div>
+<div class="menu-item">Cuy (PREVIA COORDINACION) <span class="price">S/ -----</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">GUARNICIONES <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Porcion de Arroz Blanco <span class="price">S/ 5.00</span></div>
+<div class="menu-item">Porcion de Camote <span class="price">S/ 4.00</span></div>
+<div class="menu-item">Porcion de Yuca <span class="price">S/ 4.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">BEBIDAS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Chicha Morada <span class="price">S/ 12.00</span></div>
+<div class="menu-item">Maracuya <span class="price">S/ 12.00</span></div>
+<div class="menu-item">Limonada <span class="price">S/ 12.00</span></div>
+<div class="menu-item">Limonada Frozen <span class="price">S/ 16.00</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">GASEOSAS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Personal (Vidrio) <span class="price">S/ --</span></div>
+<div class="menu-item">Mediana (Descartable) <span class="price">S/ --</span></div>
+<div class="menu-item">Gordita <span class="price">S/ --</span></div>
+<div class="menu-item">Gaseosa 1 Litro <span class="price">S/ --</span></div>
+<div class="menu-item">Gaseosa 1/2 Litro <span class="price">S/ --</span></div>
+<div class="menu-item">Agua Mineral <span class="price">S/ --</span></div>
+<div class="menu-item">Sporade <span class="price">S/ --</span></div>
+</div>
+</div>
+
+<div class="categoria">
+<h2 onclick="toggleMenu(this)">CERVEZAS <span>+</span></h2>
+<div class="menu">
+<div class="menu-item">Cusqueña Negra <span class="price">S/ --</span></div>
+<div class="menu-item">Cusqueña trigo <span class="price">S/ --</span></div>
+<div class="menu-item">Pilsen <span class="price">S/ --</span></div>
+<div class="menu-item">Cristal <span class="price">S/ --</span></div>
+<div class="menu-item">Heineken (Personal) <span class="price">S/ --</span></div>
+<div class="menu-item">Heiniken (Grande) <span class="price">S/ --</span></div>
+</div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<h3>Cevichería "El Paisita"</h3>
+<p>Tradición y Sabor Marino Peruano</p>
+<p>📞 Delivery: 961-817-788</p>
+<p>💳 Aceptamos todas las tarjetas</p>
+<p>   Nos Ubicamos en: Avenida Catolica - Gamarra - "La Victoria"</p>
+<p>   Atención: Lunes a Sabado</p>
+</footer>
+
+<script>
+
+function toggleMenu(element){
+const menu = element.nextElementSibling;
+const icon = element.querySelector("span");
+
+if(menu.style.maxHeight){
+menu.style.maxHeight = null;
+icon.textContent = "+";
+}else{
+menu.style.maxHeight = menu.scrollHeight + "px";
+icon.textContent = "−";
+}
+}
+
+function scrollMenu(){
+document.getElementById("menu").scrollIntoView();
+}
+
+</script>
+
+</body>
+</html>
